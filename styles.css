@@ -154,3 +154,15 @@ section { max-width: 1100px; margin: 0 auto; padding: clamp(3.5rem, 9vw, 6.5rem)
 }
 .footer .wordmark { color: #fff; font-size: 1.6rem; margin-right: auto; }
 .footer a { color: #fff; }
+
+/* Follow the paw from the stairs to the chosen kitten. */
+.card-paw { width:.65em; height:.65em; margin-left:.25em; fill:var(--gold); visibility:hidden; }
+.card:target .card-paw { visibility:visible; }
+.card:target { box-shadow:0 0 0 2px var(--gold); }
+.gone img, .step img, .card img { background:#f4dfbf; }
+.gone .is-lilac img { background:#ded5e8; }
+@media (prefers-reduced-motion:no-preference) {
+  .card:target .card-paw { animation:pad .45s ease-out; }
+  @keyframes pad { from { transform:scale(.6) rotate(-20deg); } 65% { transform:scale(1.12) rotate(6deg); } }
+}
+@media (prefers-reduced-motion:reduce) { .step:hover img { transform:none; } }
